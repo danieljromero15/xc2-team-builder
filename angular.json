@@ -59,8 +59,7 @@
               "extractLicenses": true
             },
             "testing": {
-              "aot": false,
-              "polyfills": "src/polyfills.ts"
+              "aot": false
             }
           },
           "defaultConfiguration": ""
