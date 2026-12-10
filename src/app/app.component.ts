@@ -48,10 +48,10 @@ export class AppComponent implements OnInit, OnDestroy {
       .subscribe(([settings, title, messageHtml, close, copyright, copyright2, disclaimer]) => {
         if (!settings.disclaimerClosed) {
           // Show spoiler warning.
-          Swal({
+          Swal.fire({
             titleText: title,
             html: messageHtml,
-            type: 'warning',
+            icon: 'warning',
             confirmButtonText: close,
             allowOutsideClick: false,
             allowEscapeKey: false,
@@ -62,7 +62,7 @@ export class AppComponent implements OnInit, OnDestroy {
             center/cover
           `,
             footer: `${disclaimer}<br>${copyright}<br>${copyright2}`
-          }).then(x => {
+          }).then(() => {
             this.gameSettingsService.setSpoiler(true);
           });
         }
