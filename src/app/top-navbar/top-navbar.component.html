@@ -25,7 +25,7 @@
           <i class="fas fa-globe"></i>
           {{'languages.'+currentLanguage|translate}}
         </a>
-        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarLangDropdown" id="nav-dropdown-lang" *dropdownMenu>
+        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarLangDropdown" id="nav-dropdown-lang" *dropdownMenu>
           @for (language of languages; track language) {
             <a class="dropdown-item" (click)="selectLanguage(language)">
               {{'languages.'+language|translate}}

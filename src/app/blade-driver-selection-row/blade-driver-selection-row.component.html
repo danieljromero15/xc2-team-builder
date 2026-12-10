@@ -35,7 +35,7 @@
       {{'my-game.hana-element'|translate}}
       <div class="btn-group" role="group" aria-label="Blade element selection" btnRadioGroup [ngModel]="blade.element">
         @for (elementId of elements; track elementId) {
-          <button type="button" role="button" class="btn element-button btn-default" [attr.title]="'elements.'+elementId|translate"
+          <button type="button" role="button" class="btn element-button btn-outline-secondary" [attr.title]="'elements.'+elementId|translate"
             [btnRadio]="elementId" (click)="setElement(blade, elementId)">
             <div class="element-img" [ngStyle]="getElementBgStyle(elementId)"></div>
           </button>
