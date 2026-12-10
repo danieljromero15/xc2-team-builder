@@ -111,7 +111,7 @@ export class MyPartyPageComponent implements OnInit, OnDestroy {
   public currentPartyDesc: PartyDescription = undefined;
   public currentParty: EffectiveParty = undefined;
   public drivers: Driver[] = [];
-  public driverFilter$: BehaviorSubject<Driver> = new BehaviorSubject(undefined);
+  public driverFilter$ = new BehaviorSubject<Driver>(undefined);
   public driverFilter: Driver = undefined;
 
   public usableBlades: Blade[] = [];

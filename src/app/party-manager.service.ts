@@ -119,7 +119,7 @@ function buildClassModifiers(classId: string): ClassModifier[] {
 export class PartyManagerService {
   private drivers: Driver[] = undefined;
   private blades: Blade[] = undefined;
-  private _defaultParty$: BehaviorSubject<PartyDescription> = new BehaviorSubject(undefined);
+  private _defaultParty$ = new BehaviorSubject<PartyDescription>(undefined);
   public defaultParty$: Observable<PartyDescription> = this._defaultParty$.pipe(
     filter((p) => p !== undefined)
   );

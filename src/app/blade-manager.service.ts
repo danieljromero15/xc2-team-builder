@@ -25,7 +25,7 @@ export interface BladeGroup {
   isHidden: boolean;
 }
 
-const bladeOrderKeySelectors: { [t: string]: (b: Blade) => number | string } = {
+const bladeOrderKeySelectors: Record<string, (b: Blade) => number | string> = {
   'ALBUM': (b) => b.db.albumNumber,
   'NAME': (b) => b.id, // We don't have translations here.
   'DRIVER': (b) => b.boundDriver ? b.boundDriver.db.sortIdx : 999,
@@ -43,7 +43,7 @@ function orderBlades(blades: Blade[], tlService: TranslateService, sortOrder: Bl
   }
 }
 
-function filterBlades(blades: Blade[], index: { [phrase: string]: string[] }, searchFilter: string): Blade[] {
+function filterBlades(blades: Blade[], index: Record<string, string[]>, searchFilter: string): Blade[] {
   searchFilter = searchFilter ? searchFilter.trim() : '';
 
   if (searchFilter) {
@@ -61,7 +61,7 @@ function filterBlades(blades: Blade[], index: { [phrase: string]: string[] }, se
 
 }
 
-function createOrAddIndexPhrase(index: { [phrase: string]: string[] }, b: Blade, phrase: string) {
+function createOrAddIndexPhrase(index: Record<string, string[]>, b: Blade, phrase: string) {
   phrase = phrase.trim().toLowerCase();
   if (phrase) {
     if (index[phrase] && index[phrase].indexOf(b.id) < 0) {
@@ -73,11 +73,11 @@ function createOrAddIndexPhrase(index: { [phrase: string]: string[] }, b: Blade,
   return index;
 }
 
-function generateBladeSearchIndex(blades: Blade[], tlService: TranslateService): { [phrase: string]: string[] } {
+function generateBladeSearchIndex(blades: Blade[], tlService: TranslateService): Record<string, string[]> {
   if (!tlService || !tlService.currentLang) {
     return {};
   }
-  const index: { [phrase: string]: string[] } = {};
+  const index: Record<string, string[]> = {};
 
   for (let i = 0; i < blades.length; i++) {
     const b = blades[i];
@@ -106,8 +106,8 @@ function generateBladeSearchIndex(blades: Blade[], tlService: TranslateService):
   providedIn: 'root'
 })
 export class BladeManagerService {
-  private _blades$: BehaviorSubject<Blade[]> = new BehaviorSubject([]);
-  private _drivers$: BehaviorSubject<Driver[]> = new BehaviorSubject([]);
+  private _blades$ = new BehaviorSubject<Blade[]>([]);
+  private _drivers$ = new BehaviorSubject<Driver[]>([]);
 
   private _sortOrder$: BehaviorSubject<BladeOrderingType> = new BehaviorSubject<BladeOrderingType>('ALBUM');
   private _grouping$: BehaviorSubject<BladeGroupingType> = new BehaviorSubject<BladeGroupingType>('NONE');
@@ -122,10 +122,10 @@ export class BladeManagerService {
   public searchFilter$: Observable<string> = this._searchFilter$.asObservable();
   public groupedBlades$: Observable<BladeGroup[]>;
 
-  private _bladeSearchIndex$: BehaviorSubject<{ [phrase: string]: string[] }> = new BehaviorSubject({});
+  private _bladeSearchIndex$ = new BehaviorSubject<Record<string, string[]>>({});
 
   // Used for triggering recompute of filter on lang change.
-  private lang$: BehaviorSubject<string> = new BehaviorSubject(undefined);
+  private lang$ = new BehaviorSubject<string>(undefined);
 
   public allBlades$: Observable<Blade[]> = this._blades$.pipe(
     filter((a) => a.length > 0),
@@ -316,8 +316,8 @@ export class BladeManagerService {
         const blades: Blade[] = [];
         const drivers: Driver[] = [];
 
-        const bladeMap: { [id: string]: Blade } = {};
-        const driverMap: { [id: string]: Driver } = {};
+        const bladeMap: Record<string, Blade> = {};
+        const driverMap: Record<string, Driver> = {};
 
         // Build Driver map
         dbStore.drivers.forEach(d => {
@@ -346,7 +346,7 @@ export class BladeManagerService {
             id: dbBlade.id,
             db: dbBlade,
             role: weapon.role, // Overridden below
-            exclusiveDriver: dbBlade.exclusiveDriver ? <DriverCharaId>dbBlade.exclusiveDriver : undefined,
+            exclusiveDriver: dbBlade.exclusiveDriver ? dbBlade.exclusiveDriver as DriverCharaId : undefined,
             bladeType: dbBlade.type ? dbBlade.type : 'GACHA',
             element: dbBlade.element,
             boundDriver: gameSettingsBlade ? driverMap[gameSettingsBlade.d] : undefined,

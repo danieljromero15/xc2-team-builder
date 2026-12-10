@@ -40,7 +40,7 @@ function testParty(
 function rateParty(
   driverIds: DriverCharaId[],
   engagedBladeSets: number[][],
-  bladeMap: { [albumNumber: number]: Blade }
+  bladeMap: Record<number, Blade>
 ): boolean {
   // Would you like some Blades with those numbers?
   let b: Blade;
@@ -144,8 +144,8 @@ export class TeamComputerService {
     // First off: create driver and blade arrays and maps!
     // Note that we're going to use blades by their album number
     // instead of their ID string like we do in the rest of the app.
-    const bladeMap: { [albumNumber: number]: Blade } = {};
-    const bladeIdMap: { [id: string]: Blade } = {};
+    const bladeMap: Record<number, Blade> = {};
+    const bladeIdMap: Record<string, Blade> = {};
 
     // Memorize special IDs for later.
     let niaAlbumNumber = 0;
@@ -172,7 +172,7 @@ export class TeamComputerService {
     }
 
     // This will contain the blade combinations per driver.
-    const bladeNumberCombinations: { [driverId: string]: number[][] } = {};
+    const bladeNumberCombinations: Record<string, number[][]> = {};
     // And this will contain the combinations of drivers.
     let driverIdCombinations: DriverCharaId[][];
 
@@ -282,7 +282,7 @@ export class TeamComputerService {
     }
 
     // Remap blade numbers to blades
-    const bladeCombinations: { [driverId: string]: number[][] } = {};
+    const bladeCombinations: Record<string, number[][]> = {};
 
     // We can now compute entire party combinations!
     // With crazy constraints like:
