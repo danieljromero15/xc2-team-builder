@@ -96,9 +96,7 @@
             "reporters": [
               "default"
             ],
-            "setupFiles": [
-              "src/test.ts"
-            ],
+            "setupFiles": [],
             "buildTarget": ":build:testing",
             "runner": "vitest"
           }
