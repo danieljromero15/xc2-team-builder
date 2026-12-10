@@ -26,9 +26,11 @@
           {{'languages.'+currentLanguage|translate}}
         </a>
         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarLangDropdown" id="nav-dropdown-lang" *dropdownMenu>
-          <a class="dropdown-item" *ngFor="let language of languages" (click)="selectLanguage(language)">
+          @for (language of languages; track language) {
+            <a class="dropdown-item" (click)="selectLanguage(language)">
               {{'languages.'+language|translate}}
-          </a>
+            </a>
+          }
         </div>
       </li>
     </ul>

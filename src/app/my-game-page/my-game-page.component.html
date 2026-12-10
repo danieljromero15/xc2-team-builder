@@ -8,12 +8,16 @@
       <div class="col-md-8">
         <div class="btn-toolbar" role="group" aria-label="Chapter selection" btnRadioGroup [ngModel]="currentChapter">
           <div class="btn-group mr-2" role="group">
-            <button type="button" role="button" class="btn btn-warning" [attr.title]="('chapters.desc'|translate:{c:chapter}) + ('chapters.'+chapter|translate)"
-              *ngFor="let chapter of earlyChapters" [btnRadio]="chapter" (click)="selectChapter($event, chapter)">{{chapter}}</button>
+            @for (chapter of earlyChapters; track chapter) {
+              <button type="button" role="button" class="btn btn-warning" [attr.title]="('chapters.desc'|translate:{c:chapter}) + ('chapters.'+chapter|translate)"
+              [btnRadio]="chapter" (click)="selectChapter($event, chapter)">{{chapter}}</button>
+            }
           </div>
           <div class="btn-group mr-2" role="group">
-            <button type="button" role="button" class="btn btn-info" [attr.title]="('chapters.desc'|translate:{c:chapter}) + ('chapters.'+chapter|translate)"
-              *ngFor="let chapter of lateChapters" [btnRadio]="chapter" (click)="selectChapter($event, chapter)">{{chapter}}</button>
+            @for (chapter of lateChapters; track chapter) {
+              <button type="button" role="button" class="btn btn-info" [attr.title]="('chapters.desc'|translate:{c:chapter}) + ('chapters.'+chapter|translate)"
+              [btnRadio]="chapter" (click)="selectChapter($event, chapter)">{{chapter}}</button>
+            }
           </div>
           <div class="btn-group" role="group">
             <button type="button" role="button" class="btn btn-success" [attr.title]="'chapters.11'|translate" [btnRadio]="11" (click)="selectChapter($event, 11)">{{'my-game.game-cleared-item'|translate}}</button>
@@ -52,37 +56,49 @@
       <div class="col">
         <div class="filter-toolbar">
           {{'app.grouping.label'|translate}}
-          <span *ngFor="let g of bladeGroupingTypes; let l=last">
-            <span class="filter-link" (click)="groupBy(g)" [ngClass]="{active:g===currentGrouping}">{{'app.grouping.'+g|translate}}</span>
-            <span *ngIf="!l">/</span>
-          </span>
+          @for (g of bladeGroupingTypes; track g; let l = $last) {
+            <span>
+              <span class="filter-link" (click)="groupBy(g)" [ngClass]="{active:g===currentGrouping}">{{'app.grouping.'+g|translate}}</span>
+              @if (!l) {
+                <span>/</span>
+              }
+            </span>
+          }
         </div>
       </div>
       <div class="col">
         <div class="filter-toolbar">
           {{'app.ordering.label'|translate}}
-          <span *ngFor="let o of bladeOrderingTypes; let l=last">
-            <span class="filter-link" (click)="orderBy(o)" [ngClass]="{active:o===currentOrder}">{{'app.ordering.'+o|translate}}</span>
-            <span *ngIf="!l">/</span>
-          </span>
+          @for (o of bladeOrderingTypes; track o; let l = $last) {
+            <span>
+              <span class="filter-link" (click)="orderBy(o)" [ngClass]="{active:o===currentOrder}">{{'app.ordering.'+o|translate}}</span>
+              @if (!l) {
+                <span>/</span>
+              }
+            </span>
+          }
         </div>
       </div>
     </div>
 
-    <div *ngFor="let bg of bladeGroups; index as idx">
-      <h4 class="collapse-title" (click)="collapsedGroups[idx] = !collapsedGroups[idx]" [hidden]="bg.blades.length < 1">
-        <span class="fas" [ngClass]="{'fa-caret-right': collapsedGroups[idx],'fa-caret-down': !collapsedGroups[idx]}"></span>
-        {{bg.labelKey|translate}} ({{bg.blades.length}})
-      </h4>
-      <div class="blade-driver-selection-rows" [collapse]="collapsedGroups[idx]" [hidden]="bg.blades.length < 1">
-        <div class="row">
-          <div class="col-lg-4 col-md-4 col-sm-6 offset-lg-8 offset-md-8 offset-sm-6">
-            <strong>{{'my-game.select-blade-driver'|translate}}</strong>
+    @for (bg of bladeGroups; track bg; let idx = $index) {
+      <div>
+        <h4 class="collapse-title" (click)="collapsedGroups[idx] = !collapsedGroups[idx]" [hidden]="bg.blades.length < 1">
+          <span class="fas" [ngClass]="{'fa-caret-right': collapsedGroups[idx],'fa-caret-down': !collapsedGroups[idx]}"></span>
+          {{bg.labelKey|translate}} ({{bg.blades.length}})
+        </h4>
+        <div class="blade-driver-selection-rows" [collapse]="collapsedGroups[idx]" [hidden]="bg.blades.length < 1">
+          <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-6 offset-lg-8 offset-md-8 offset-sm-6">
+              <strong>{{'my-game.select-blade-driver'|translate}}</strong>
+            </div>
           </div>
+          @for (b of bg.blades; track b; let idx = $index) {
+            <app-blade-driver-selection-row [blade]="b" [ngClass]="{even: (idx % 2) == 0}"></app-blade-driver-selection-row>
+          }
         </div>
-        <app-blade-driver-selection-row *ngFor="let b of bg.blades; let idx=index" [blade]="b" [ngClass]="{even: (idx % 2) == 0}"></app-blade-driver-selection-row>
       </div>
-    </div>
+    }
 
   </div>
 
