@@ -78,7 +78,7 @@ const appRoutes: Routes = [
     }),
     RouterModule.forRoot(
       appRoutes,
-      { useHash: true, relativeLinkResolution: 'legacy' }
+      { useHash: true }
       // { enableTracing: true } // <-- debugging purposes only
     ),
     DndModule,
