@@ -32,10 +32,6 @@
               "src/styles.scss"
             ],
             "scripts": [],
-            "extractLicenses": false,
-            "sourceMap": true,
-            "optimization": false,
-            "namedChunks": true,
             "browser": "src/main.ts"
           },
           "configurations": {
@@ -58,11 +54,17 @@
               "namedChunks": false,
               "extractLicenses": true
             },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            },
             "testing": {
               "aot": false
             }
           },
-          "defaultConfiguration": ""
+          "defaultConfiguration": "production"
         },
         "serve": {
           "builder": "@angular/build:dev-server",
@@ -74,8 +76,12 @@
           "configurations": {
             "production": {
               "buildTarget": "xc2-team-builder:build:production"
+            },
+            "development": {
+              "buildTarget": "xc2-team-builder:build:development"
             }
-          }
+          },
+          "defaultConfiguration": "development"
         },
         "extract-i18n": {
           "builder": "@angular/build:extract-i18n",
