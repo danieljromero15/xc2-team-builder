@@ -97,7 +97,6 @@
       }
     }
   },
-  "defaultProject": "xc2-team-builder",
   "schematics": {
     "@schematics/angular:component": {
       "style": "scss"

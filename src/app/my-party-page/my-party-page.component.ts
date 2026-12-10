@@ -9,7 +9,7 @@ import { Blade, Driver, ElementId, elements, driverCombos, DriverComboId, PartyD
 import { GameSettingsService } from '../game-settings.service';
 import { DndDropEvent } from 'ngx-drag-drop';
 import { TranslateService } from '@ngx-translate/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 
 export function createDescriptionFromEffectiveParty(ep: EffectiveParty): PartyDescription {
   const pd: PartyDescription = {
@@ -102,7 +102,7 @@ export class MyPartyPageComponent implements OnInit, OnDestroy {
   private unsubscribe = new Subject<void>();
   private blades: Blade[] = [];
 
-  public searchFilterControl = new FormControl();
+  public searchFilterControl = new UntypedFormControl();
   public partyCnt = Array.from({ length: 5 }, (_, i) => i); // [0, 1, 2, 3, 4]
   public bladeCnt = Array.from({ length: 3 }, (_, i) => i); // [0, 1, 2]
 

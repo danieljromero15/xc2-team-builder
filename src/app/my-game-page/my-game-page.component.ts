@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest, concat, Subject, BehaviorSubject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, startWith, takeUntil } from 'rxjs/operators';
@@ -25,7 +25,7 @@ export class MyGamePageComponent implements OnInit, OnDestroy {
   public expansionPass = false;
   public collapsedGroups: boolean[] = [];
   public bladeGroups: BladeGroup[] = [];
-  public searchFilterControl = new FormControl();
+  public searchFilterControl = new UntypedFormControl();
 
   public currentGrouping: BladeGroupingType = 'NONE';
   public currentOrder: BladeOrderingType = 'ALBUM';
