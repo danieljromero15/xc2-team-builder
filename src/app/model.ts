@@ -6,9 +6,7 @@ export type DriverCharaId = 'REX' | 'NIA' | 'TORA' | 'MELEPH' | 'ZEKE';
 export type BladeGenderId = 'M' | 'F' | 'N/A';
 export type StatModifierId = 'MAXHP' | 'DEXTERITY' | 'AGILITY' | 'ETHER' | 'STRENGTH' | 'LUCK';
 
-export type DriverComboMap = {
-    [driver in DriverCharaId]: DriverComboId[];
-};
+export type DriverComboMap = Record<DriverCharaId, DriverComboId[]>;
 
 // 'HANA' is just a temporary role for Poppi
 // while game settings are not applied, so it's not here.

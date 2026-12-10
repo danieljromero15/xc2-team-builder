@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { isEqual, uniqWith } from 'lodash';
+import { isEqual, uniqWith } from 'lodash-es';
 import { BehaviorSubject, combineLatest, Observable } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { BladeManagerService } from './blade-manager.service';
@@ -119,7 +119,7 @@ function buildClassModifiers(classId: string): ClassModifier[] {
 export class PartyManagerService {
   private drivers: Driver[] = undefined;
   private blades: Blade[] = undefined;
-  private _defaultParty$: BehaviorSubject<PartyDescription> = new BehaviorSubject(undefined);
+  private _defaultParty$ = new BehaviorSubject<PartyDescription>(undefined);
   public defaultParty$: Observable<PartyDescription> = this._defaultParty$.pipe(
     filter((p) => p !== undefined)
   );

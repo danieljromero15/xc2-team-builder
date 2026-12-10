@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest, Subject } from 'rxjs';
 import { distinctUntilChanged, map, takeUntil } from 'rxjs/operators';
@@ -6,9 +6,11 @@ import Swal from 'sweetalert2';
 import { GameSettingsService } from './game-settings.service';
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AppComponent implements OnInit, OnDestroy {
   private unsubscribe = new Subject<void>();
@@ -19,7 +21,7 @@ export class AppComponent implements OnInit, OnDestroy {
     private gameSettingsService: GameSettingsService,
   ) {
     // Default language
-    translateService.setDefaultLang('en');
+    translateService.setFallbackLang('en');
     translateService.addLangs(['en', 'en-JP']);
     // Current language
     // translateService.use('en');
@@ -48,10 +50,10 @@ export class AppComponent implements OnInit, OnDestroy {
       .subscribe(([settings, title, messageHtml, close, copyright, copyright2, disclaimer]) => {
         if (!settings.disclaimerClosed) {
           // Show spoiler warning.
-          Swal({
+          Swal.fire({
             titleText: title,
             html: messageHtml,
-            type: 'warning',
+            icon: 'warning',
             confirmButtonText: close,
             allowOutsideClick: false,
             allowEscapeKey: false,
@@ -62,7 +64,7 @@ export class AppComponent implements OnInit, OnDestroy {
             center/cover
           `,
             footer: `${disclaimer}<br>${copyright}<br>${copyright2}`
-          }).then(x => {
+          }).then(() => {
             this.gameSettingsService.setSpoiler(true);
           });
         }

@@ -1,5 +1,5 @@
-import { Component, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { Component, OnDestroy, OnInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormControl } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest, concat, Subject, BehaviorSubject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, startWith, takeUntil } from 'rxjs/operators';
@@ -10,9 +10,11 @@ import {
 import { GameSettingsService } from '../game-settings.service';
 import { Blade } from '../model';
 @Component({
-  selector: 'app-my-game-page',
-  templateUrl: './my-game-page.component.html',
-  styleUrls: ['./my-game-page.component.scss']
+    selector: 'app-my-game-page',
+    templateUrl: './my-game-page.component.html',
+    styleUrls: ['./my-game-page.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class MyGamePageComponent implements OnInit, OnDestroy {
 
@@ -25,7 +27,7 @@ export class MyGamePageComponent implements OnInit, OnDestroy {
   public expansionPass = false;
   public collapsedGroups: boolean[] = [];
   public bladeGroups: BladeGroup[] = [];
-  public searchFilterControl = new FormControl();
+  public searchFilterControl = new UntypedFormControl();
 
   public currentGrouping: BladeGroupingType = 'NONE';
   public currentOrder: BladeOrderingType = 'ALBUM';

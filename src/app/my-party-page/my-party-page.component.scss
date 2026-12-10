@@ -1,4 +1,4 @@
-@import '../../_variables';
+@use '../../variables' as *;
 .my-party-page {
   .container {
     background: transparent;
@@ -25,8 +25,8 @@
         left: 0;
         z-index: 15;
         &:nth-child(2) {
-          top: $blade-row-height / 2 + $blade-diamond-margin;
-          left: $blade-row-height / 2 + $blade-diamond-margin;
+          top: $blade-row-height * 0.5 + $blade-diamond-margin;
+          left: $blade-row-height * 0.5 + $blade-diamond-margin;
         }
         &:nth-child(3) {
           top: $blade-row-height + 2 * $blade-diamond-margin;
@@ -34,8 +34,8 @@
         }
         &.hidden-slot {
           /* Hidden slot */
-          top: $blade-row-height / 2 + $blade-diamond-margin;
-          left: -($blade-row-height / 2);
+          top: $blade-row-height * 0.5 + $blade-diamond-margin;
+          left: -($blade-row-height * 0.5);
           opacity: 0.5;
           z-index: 14;
         }
@@ -99,7 +99,7 @@
   .blade-item {
     cursor: grab;
   }
-  
+
   .driver-title {
     display: flex;
     flex-direction: row;

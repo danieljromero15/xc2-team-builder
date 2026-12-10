@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { cloneDeep, merge } from 'lodash';
+import { cloneDeep, merge } from 'lodash-es';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { DriverCharaId, ElementId, RoleId, PartyDescription } from './model';
 
@@ -140,8 +140,8 @@ const XC2_SITE_SETTINGS_KEY = 'xc2_site_settings';
   providedIn: 'root'
 })
 export class GameSettingsService {
-  private _gameSettings$: BehaviorSubject<GameSettings> = new BehaviorSubject(defaultGameSettings);
-  private _siteSettings$: BehaviorSubject<SiteSettings> = new BehaviorSubject(defaultSiteSettings);
+  private _gameSettings$ = new BehaviorSubject<GameSettings>(defaultGameSettings);
+  private _siteSettings$ = new BehaviorSubject<SiteSettings>(defaultSiteSettings);
 
   public gameSettings$: Observable<GameSettings> = this._gameSettings$.asObservable();
   public siteSettings$: Observable<SiteSettings> = this._siteSettings$.asObservable();

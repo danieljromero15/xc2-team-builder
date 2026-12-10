@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import {
   PartyManagerService, EffectivePartyMember, EffectiveParty
 } from '../party-manager.service';
@@ -7,9 +7,9 @@ import { Subject, combineLatest, BehaviorSubject } from 'rxjs';
 import { takeUntil, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Blade, Driver, ElementId, elements, driverCombos, DriverComboId, PartyDescription, PartyMemberDescriptor, DriverCharaId } from '../model';
 import { GameSettingsService } from '../game-settings.service';
-import { DragDropData } from 'ngx-drag-drop/dnd-utils';
+import { DndDropEvent } from 'ngx-drag-drop';
 import { TranslateService } from '@ngx-translate/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 
 export function createDescriptionFromEffectiveParty(ep: EffectiveParty): PartyDescription {
   const pd: PartyDescription = {
@@ -93,23 +93,25 @@ export interface DragBladeData {
 }
 
 @Component({
-  selector: 'app-my-party-page',
-  templateUrl: './my-party-page.component.html',
-  styleUrls: ['./my-party-page.component.scss']
+    selector: 'app-my-party-page',
+    templateUrl: './my-party-page.component.html',
+    styleUrls: ['./my-party-page.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class MyPartyPageComponent implements OnInit, OnDestroy {
 
   private unsubscribe = new Subject<void>();
   private blades: Blade[] = [];
 
-  public searchFilterControl = new FormControl();
+  public searchFilterControl = new UntypedFormControl();
   public partyCnt = Array.from({ length: 5 }, (_, i) => i); // [0, 1, 2, 3, 4]
   public bladeCnt = Array.from({ length: 3 }, (_, i) => i); // [0, 1, 2]
 
   public currentPartyDesc: PartyDescription = undefined;
   public currentParty: EffectiveParty = undefined;
   public drivers: Driver[] = [];
-  public driverFilter$: BehaviorSubject<Driver> = new BehaviorSubject(undefined);
+  public driverFilter$ = new BehaviorSubject<Driver>(undefined);
   public driverFilter: Driver = undefined;
 
   public usableBlades: Blade[] = [];
@@ -205,7 +207,7 @@ export class MyPartyPageComponent implements OnInit, OnDestroy {
   public onBladeDragStart(evt: DragEvent, bladeId: string, originDriverId?: string) {
   }
 
-  public onBladeDropOnCharacterBladeSlot(evt: DragDropData, partyMember: EffectivePartyMember, bladeToReplace: Blade) {
+  public onBladeDropOnCharacterBladeSlot(evt: DndDropEvent, partyMember: EffectivePartyMember, bladeToReplace: Blade) {
     const dragData: DragBladeData = evt.data;
     const newDesc = createDescriptionFromEffectiveParty(this.currentParty);
     const driver = newDesc.partyMembers.find(x => x.driverId === partyMember.driver.id);
@@ -220,7 +222,7 @@ export class MyPartyPageComponent implements OnInit, OnDestroy {
     }
   }
 
-  public onBladeDropOnCharacterEmptySlot(evt: DragDropData, partyMember: EffectivePartyMember) {
+  public onBladeDropOnCharacterEmptySlot(evt: DndDropEvent, partyMember: EffectivePartyMember) {
     const dragData: DragBladeData = evt.data;
     const newDesc = createDescriptionFromEffectiveParty(this.currentParty);
     const bladeToSet = this.blades.find(b => b.id === dragData.bladeId);

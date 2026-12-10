@@ -1,10 +1,12 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { RoleId } from '../model';
 
 @Component({
-  selector: 'xc2-role-icon',
-  templateUrl: './xc2-role-icon.component.html',
-  styleUrls: ['./xc2-role-icon.component.scss']
+    selector: 'xc2-role-icon',
+    templateUrl: './xc2-role-icon.component.html',
+    styleUrls: ['./xc2-role-icon.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class Xc2RoleIconComponent implements OnInit {
 

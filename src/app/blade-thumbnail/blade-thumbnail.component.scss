@@ -1,4 +1,4 @@
-@import '../../_variables';
+@use '../../variables' as *;
 
 :host, .blade-thumbnail {
     display: inline-block;
@@ -20,7 +20,7 @@
     z-index: 10;
     .portrait {
         position: absolute;
-        left: $blade-row-height / 4;
+        left: $blade-row-height * 0.25;
         height: $blade-row-height;
         width: $blade-row-height;
         z-index: 11;
@@ -32,18 +32,18 @@
     }
     .element {
         position: absolute;
-        top: $blade-row-height / 2;
+        top: $blade-row-height * 0.5;
         left: 0;
-        height: $blade-row-height / 2;
-        width: $blade-row-height / 2;
+        height: $blade-row-height * 0.5;
+        width: $blade-row-height * 0.5;
         z-index: 12;
     }
     .driver-portrait {
         position: absolute;
-        top: $blade-row-height / 2;
+        top: $blade-row-height * 0.5;
         left: $blade-row-height;
-        height: $blade-row-height / 2;
-        width: $blade-row-height / 2;
+        height: $blade-row-height * 0.5;
+        width: $blade-row-height * 0.5;
         z-index: 13;
     }
     .role {
@@ -52,8 +52,8 @@
         z-index: 15;
         left: 0;
         top: 5px;
-        height: $blade-row-height / 2;
-        width: $blade-row-height / 2;   
+        height: $blade-row-height * 0.5;
+        width: $blade-row-height * 0.5;
         text-align: center;
         text-shadow: 0px 0px 3px rgba(0,0,0, 1);
         font-weight: bold;

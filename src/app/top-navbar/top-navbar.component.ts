@@ -1,13 +1,15 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateService, LangChangeEvent } from '@ngx-translate/core';
 import { Subject } from 'rxjs';
 import { takeUntil, map, distinctUntilChanged } from 'rxjs/operators';
 import { GameSettingsService } from '../game-settings.service';
 
 @Component({
-  selector: 'app-top-navbar',
-  templateUrl: './top-navbar.component.html',
-  styleUrls: ['./top-navbar.component.scss']
+    selector: 'app-top-navbar',
+    templateUrl: './top-navbar.component.html',
+    styleUrls: ['./top-navbar.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TopNavbarComponent implements OnInit, OnDestroy {
   public isCollapsed = true;
@@ -23,7 +25,7 @@ export class TopNavbarComponent implements OnInit, OnDestroy {
   }
 
   public ngOnInit() {
-    this.languages = this.translateService.langs;
+    this.languages = [...this.translateService.getLangs()];
     this.translateService.onLangChange
       .pipe(
         takeUntil(this.unsubscribe),
