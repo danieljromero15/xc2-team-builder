@@ -2,9 +2,10 @@ import { Component, OnInit, Input } from '@angular/core';
 import { DriverComboId } from '../model';
 
 @Component({
-  selector: 'xc2-driver-combo-icon',
-  templateUrl: './xc2-driver-combo-icon.component.html',
-  styleUrls: ['./xc2-driver-combo-icon.component.scss']
+    selector: 'xc2-driver-combo-icon',
+    templateUrl: './xc2-driver-combo-icon.component.html',
+    styleUrls: ['./xc2-driver-combo-icon.component.scss'],
+    standalone: false
 })
 export class Xc2DriverComboIconComponent implements OnInit {
 

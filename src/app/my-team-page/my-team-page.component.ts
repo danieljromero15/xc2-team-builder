@@ -7,9 +7,10 @@ import { Blade, Driver } from '../model';
 import { GameSettingsService } from '../game-settings.service';
 
 @Component({
-  selector: 'app-my-team-page',
-  templateUrl: './my-team-page.component.html',
-  styleUrls: ['./my-team-page.component.scss']
+    selector: 'app-my-team-page',
+    templateUrl: './my-team-page.component.html',
+    styleUrls: ['./my-team-page.component.scss'],
+    standalone: false
 })
 export class MyTeamPageComponent implements OnInit {
   private unsubscribe = new Subject<void>();

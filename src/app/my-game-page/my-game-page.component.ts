@@ -10,9 +10,10 @@ import {
 import { GameSettingsService } from '../game-settings.service';
 import { Blade } from '../model';
 @Component({
-  selector: 'app-my-game-page',
-  templateUrl: './my-game-page.component.html',
-  styleUrls: ['./my-game-page.component.scss']
+    selector: 'app-my-game-page',
+    templateUrl: './my-game-page.component.html',
+    styleUrls: ['./my-game-page.component.scss'],
+    standalone: false
 })
 export class MyGamePageComponent implements OnInit, OnDestroy {
 

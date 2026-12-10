@@ -93,9 +93,10 @@ export interface DragBladeData {
 }
 
 @Component({
-  selector: 'app-my-party-page',
-  templateUrl: './my-party-page.component.html',
-  styleUrls: ['./my-party-page.component.scss']
+    selector: 'app-my-party-page',
+    templateUrl: './my-party-page.component.html',
+    styleUrls: ['./my-party-page.component.scss'],
+    standalone: false
 })
 export class MyPartyPageComponent implements OnInit, OnDestroy {
 

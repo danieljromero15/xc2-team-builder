@@ -5,9 +5,10 @@ import { takeUntil, map, distinctUntilChanged } from 'rxjs/operators';
 import { GameSettingsService } from '../game-settings.service';
 
 @Component({
-  selector: 'app-top-navbar',
-  templateUrl: './top-navbar.component.html',
-  styleUrls: ['./top-navbar.component.scss']
+    selector: 'app-top-navbar',
+    templateUrl: './top-navbar.component.html',
+    styleUrls: ['./top-navbar.component.scss'],
+    standalone: false
 })
 export class TopNavbarComponent implements OnInit, OnDestroy {
   public isCollapsed = true;
