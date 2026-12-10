@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TeamComputerService } from '../team-computer.service';
 import { BladeManagerService } from '../blade-manager.service';
 import { Subject } from 'rxjs';
@@ -10,6 +10,7 @@ import { GameSettingsService } from '../game-settings.service';
     selector: 'app-my-team-page',
     templateUrl: './my-team-page.component.html',
     styleUrls: ['./my-team-page.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MyTeamPageComponent implements OnInit {

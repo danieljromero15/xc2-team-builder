@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import {
   PartyManagerService, EffectivePartyMember, EffectiveParty
 } from '../party-manager.service';
@@ -96,6 +96,7 @@ export interface DragBladeData {
     selector: 'app-my-party-page',
     templateUrl: './my-party-page.component.html',
     styleUrls: ['./my-party-page.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MyPartyPageComponent implements OnInit, OnDestroy {

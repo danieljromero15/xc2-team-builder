@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest, concat, Subject, BehaviorSubject } from 'rxjs';
@@ -13,6 +13,7 @@ import { Blade } from '../model';
     selector: 'app-my-game-page',
     templateUrl: './my-game-page.component.html',
     styleUrls: ['./my-game-page.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MyGamePageComponent implements OnInit, OnDestroy {

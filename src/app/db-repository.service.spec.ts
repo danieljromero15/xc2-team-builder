@@ -1,7 +1,7 @@
 import { TestBed, inject, waitForAsync } from '@angular/core/testing';
 
 import { DbRepositoryService } from './db-repository.service';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { first, withLatestFrom, filter, map } from 'rxjs/operators';
 
 describe('DbRepositoryService', () => {
@@ -10,7 +10,7 @@ describe('DbRepositoryService', () => {
     imports: [],
     providers: [
         DbRepositoryService,
-        provideHttpClient(withInterceptorsFromDi())
+        provideHttpClient(withXhr(), withInterceptorsFromDi())
     ]
 });
     });

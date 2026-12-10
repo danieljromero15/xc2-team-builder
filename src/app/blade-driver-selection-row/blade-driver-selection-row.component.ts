@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { combineLatest, Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 import { DbRepositoryService } from '../db-repository.service';
@@ -10,6 +10,7 @@ import { BladeManagerService } from '../blade-manager.service';
     selector: 'app-blade-driver-selection-row',
     templateUrl: './blade-driver-selection-row.component.html',
     styleUrls: ['./blade-driver-selection-row.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BladeDriverSelectionRowComponent implements OnInit {
