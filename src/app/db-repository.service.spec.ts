@@ -1,19 +1,18 @@
 import { TestBed, inject, waitForAsync } from '@angular/core/testing';
 
 import { DbRepositoryService } from './db-repository.service';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { first, withLatestFrom, filter, map } from 'rxjs/operators';
 
 describe('DbRepositoryService', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [
-                HttpClientModule,
-            ],
-            providers: [
-                DbRepositoryService
-            ]
-        });
+    imports: [],
+    providers: [
+        DbRepositoryService,
+        provideHttpClient(withInterceptorsFromDi())
+    ]
+});
     });
 
     it('should be created', inject([DbRepositoryService], (service: DbRepositoryService) => {

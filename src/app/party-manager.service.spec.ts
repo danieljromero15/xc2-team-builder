@@ -1,4 +1,4 @@
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { inject, TestBed, waitForAsync } from '@angular/core/testing';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { first } from 'rxjs/operators';
@@ -11,20 +11,18 @@ import { PartyManagerService } from './party-manager.service';
 describe('PartyManagerService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [
-        HttpClientModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useFactory: HttpLoaderFactory,
-            deps: [HttpClient]
-          }
-        }),
-      ],
-      providers: [
-        PartyManagerService
-      ]
-    });
+    imports: [TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useFactory: HttpLoaderFactory,
+                deps: [HttpClient]
+            }
+        })],
+    providers: [
+        PartyManagerService,
+        provideHttpClient(withInterceptorsFromDi())
+    ]
+});
   });
 
   beforeEach(inject([GameSettingsService], (gss: GameSettingsService) => {

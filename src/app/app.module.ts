@@ -1,4 +1,4 @@
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { LOCALE_ID, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
@@ -43,49 +43,41 @@ const appRoutes: Routes = [
   { path: '**', component: NotFoundPageComponent }
 ];
 
-@NgModule({
-  declarations: [
-    AppComponent,
-    TopNavbarComponent,
-    MyPartyPageComponent,
-    NotFoundPageComponent,
-    MyGamePageComponent,
-    BladeThumbnailComponent,
-    BladeDriverSelectionRowComponent,
-    FooterComponent,
-    MyTeamPageComponent,
-    Xc2ElementIconComponent,
-    Xc2RoleIconComponent,
-    Xc2DriverComboIconComponent,
-    BladeTooltipContentComponent,
-  ],
-  imports: [
-    BrowserModule,
-    BrowserAnimationsModule,
-    ReactiveFormsModule,
-    FormsModule,
-    HttpClientModule,
-    ButtonsModule.forRoot(),
-    CollapseModule.forRoot(),
-    BsDropdownModule.forRoot(),
-    TooltipModule.forRoot(),
-    TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: HttpLoaderFactory,
-        deps: [HttpClient]
-      }
-    }),
-    RouterModule.forRoot(
-      appRoutes,
-      { useHash: true }
-      // { enableTracing: true } // <-- debugging purposes only
-    ),
-    DndModule,
-  ],
-  providers: [
-    { provide: LOCALE_ID, useValue: 'en-US' },
-  ],
-  bootstrap: [AppComponent]
-})
+@NgModule({ declarations: [
+        AppComponent,
+        TopNavbarComponent,
+        MyPartyPageComponent,
+        NotFoundPageComponent,
+        MyGamePageComponent,
+        BladeThumbnailComponent,
+        BladeDriverSelectionRowComponent,
+        FooterComponent,
+        MyTeamPageComponent,
+        Xc2ElementIconComponent,
+        Xc2RoleIconComponent,
+        Xc2DriverComboIconComponent,
+        BladeTooltipContentComponent,
+    ],
+    bootstrap: [AppComponent], imports: [BrowserModule,
+        BrowserAnimationsModule,
+        ReactiveFormsModule,
+        FormsModule,
+        ButtonsModule.forRoot(),
+        CollapseModule.forRoot(),
+        BsDropdownModule.forRoot(),
+        TooltipModule.forRoot(),
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useFactory: HttpLoaderFactory,
+                deps: [HttpClient]
+            }
+        }),
+        RouterModule.forRoot(appRoutes, { useHash: true }
+        // { enableTracing: true } // <-- debugging purposes only
+        ),
+        DndModule], providers: [
+        { provide: LOCALE_ID, useValue: 'en-US' },
+        provideHttpClient(withInterceptorsFromDi()),
+    ] })
 export class AppModule { }
