@@ -62,10 +62,10 @@ const appRoutes: Routes = [
         BrowserAnimationsModule,
         ReactiveFormsModule,
         FormsModule,
-        ButtonsModule.forRoot(),
-        CollapseModule.forRoot(),
-        BsDropdownModule.forRoot(),
-        TooltipModule.forRoot(),
+        ButtonsModule,
+        CollapseModule,
+        BsDropdownModule,
+        TooltipModule,
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
