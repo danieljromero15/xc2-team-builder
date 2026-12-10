@@ -7,7 +7,7 @@ import { Subject, combineLatest, BehaviorSubject } from 'rxjs';
 import { takeUntil, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Blade, Driver, ElementId, elements, driverCombos, DriverComboId, PartyDescription, PartyMemberDescriptor, DriverCharaId } from '../model';
 import { GameSettingsService } from '../game-settings.service';
-import { DragDropData } from 'ngx-drag-drop/dnd-utils';
+import { DndDropEvent } from 'ngx-drag-drop';
 import { TranslateService } from '@ngx-translate/core';
 import { FormControl } from '@angular/forms';
 
@@ -205,7 +205,7 @@ export class MyPartyPageComponent implements OnInit, OnDestroy {
   public onBladeDragStart(evt: DragEvent, bladeId: string, originDriverId?: string) {
   }
 
-  public onBladeDropOnCharacterBladeSlot(evt: DragDropData, partyMember: EffectivePartyMember, bladeToReplace: Blade) {
+  public onBladeDropOnCharacterBladeSlot(evt: DndDropEvent, partyMember: EffectivePartyMember, bladeToReplace: Blade) {
     const dragData: DragBladeData = evt.data;
     const newDesc = createDescriptionFromEffectiveParty(this.currentParty);
     const driver = newDesc.partyMembers.find(x => x.driverId === partyMember.driver.id);
@@ -220,7 +220,7 @@ export class MyPartyPageComponent implements OnInit, OnDestroy {
     }
   }
 
-  public onBladeDropOnCharacterEmptySlot(evt: DragDropData, partyMember: EffectivePartyMember) {
+  public onBladeDropOnCharacterEmptySlot(evt: DndDropEvent, partyMember: EffectivePartyMember) {
     const dragData: DragBladeData = evt.data;
     const newDesc = createDescriptionFromEffectiveParty(this.currentParty);
     const bladeToSet = this.blades.find(b => b.id === dragData.bladeId);
