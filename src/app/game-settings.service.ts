@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { cloneDeep, merge } from 'lodash';
+import { cloneDeep, merge } from 'lodash-es';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { DriverCharaId, ElementId, RoleId, PartyDescription } from './model';
 

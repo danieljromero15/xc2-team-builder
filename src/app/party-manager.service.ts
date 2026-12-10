@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { isEqual, uniqWith } from 'lodash';
+import { isEqual, uniqWith } from 'lodash-es';
 import { BehaviorSubject, combineLatest, Observable } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { BladeManagerService } from './blade-manager.service';

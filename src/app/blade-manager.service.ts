@@ -4,7 +4,7 @@ import { map, share, distinctUntilChanged, filter } from 'rxjs/operators';
 import { DbRepositoryService } from './db-repository.service';
 import { GameSettingsService } from './game-settings.service';
 import { Blade, Driver, DriverCharaId, elements, roles, bladeTypes, driverCombos } from './model';
-import { isEqual, sortBy, uniq, flatten } from 'lodash';
+import { isEqual, sortBy, uniq, flatten } from 'lodash-es';
 import { TranslateService } from '@ngx-translate/core';
 
 
