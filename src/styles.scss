@@ -1,25 +1,3 @@
-// Local variables!
-@import 'variables';
-
-// Fonts!
-@import url('https://fonts.googleapis.com/css?family=Lato');
-
-// Vendors!
-
-// Font Awesome!
-// Custom $fa-font-path set in _variables.scss for Webpack.
-@import "@fortawesome/fontawesome-free/scss/fontawesome";
-@import "@fortawesome/fontawesome-free/scss/solid";
-@import "@fortawesome/fontawesome-free/scss/brands";
-@import "@fortawesome/fontawesome-free/scss/regular";
-
-// RPG-Awesome!
-// Custom $ra-font-path set in _variables.scss for Webpack.
-@import "rpg-awesome/scss/rpg-awesome";
-
-// Bootstrap!
-@import "bootstrap/scss/bootstrap";
-
 // Global code!
 html {
   height: 100%;

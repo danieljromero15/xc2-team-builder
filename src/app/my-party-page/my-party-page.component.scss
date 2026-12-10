@@ -1,4 +1,4 @@
-@import '../../_variables';
+@use '../../variables' as *;
 .my-party-page {
   .container {
     background: transparent;
@@ -99,7 +99,7 @@
   .blade-item {
     cursor: grab;
   }
-  
+
   .driver-title {
     display: flex;
     flex-direction: row;
