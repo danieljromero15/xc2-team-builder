@@ -1,4 +1,4 @@
-import { TestBed, inject, async } from '@angular/core/testing';
+import { TestBed, inject, waitForAsync } from '@angular/core/testing';
 
 import { DbRepositoryService } from './db-repository.service';
 import { HttpClientModule } from '@angular/common/http';
@@ -20,7 +20,7 @@ describe('DbRepositoryService', () => {
         expect(service).toBeTruthy();
     }));
 
-    it('should load DB store not empty', async(inject([DbRepositoryService], (service: DbRepositoryService) => {
+    it('should load DB store not empty', waitForAsync(inject([DbRepositoryService], (service: DbRepositoryService) => {
         service.dbStore$.pipe(
             withLatestFrom(service.loading$),
             filter(([_, loading]) => !loading),

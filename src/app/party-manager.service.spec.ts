@@ -1,5 +1,5 @@
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { async, inject, TestBed } from '@angular/core/testing';
+import { inject, TestBed, waitForAsync } from '@angular/core/testing';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { first } from 'rxjs/operators';
 import { HttpLoaderFactory } from './app.module';
@@ -43,7 +43,7 @@ describe('PartyManagerService', () => {
 
   describe('Default party generation', () => {
 
-    it('should create a default party with all members during NG+', async(inject([PartyManagerService], (service: PartyManagerService) => {
+    it('should create a default party with all members during NG+', waitForAsync(inject([PartyManagerService], (service: PartyManagerService) => {
       service.defaultParty$.pipe(first()).subscribe(dp => {
         expect(dp).toBeDefined();
         expect(dp.partyMembers.length).toBe(5);
@@ -79,7 +79,7 @@ describe('PartyManagerService', () => {
     })));
 
     it('should add Poppi QT Pi on Tora to the default party when found',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           gss.addBlade('HANA_JD', 'TORA', 'ICE', 'TNK');
 
@@ -94,7 +94,7 @@ describe('PartyManagerService', () => {
 
 
     it('should create a default party with only Rex and Pyra in chapter 1',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           gss.setGameChapter(1);
 
@@ -108,7 +108,7 @@ describe('PartyManagerService', () => {
 
 
     it('should add Nia with Dromarch and Tora with Poppi Alpha to the default party in chapter 2',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           gss.setGameChapter(2);
 
@@ -127,7 +127,7 @@ describe('PartyManagerService', () => {
 
 
     it('should add Poppi QT and Meleph with Brighid to the default party in chapter 5',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           gss.setGameChapter(5);
 
@@ -146,7 +146,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('should add Zeke with Pandoria to the default party in chapter 6',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           gss.setGameChapter(6);
 
@@ -162,7 +162,7 @@ describe('PartyManagerService', () => {
 
   describe('Party processing', () => {
     it('should process the default party correctly',
-      async(inject([PartyManagerService],
+      waitForAsync(inject([PartyManagerService],
         (service: PartyManagerService) => {
           service.defaultParty$.pipe(first()).subscribe(dp => {
             /*
@@ -228,7 +228,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('does not add implicit Mythra before chapter 4',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           gss.setGameChapter(3);
           service.defaultParty$.pipe(first()).subscribe(dp => {
@@ -259,7 +259,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('adds implicit Pyra with Mythra on chapter 4',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           gss.setGameChapter(4);
           service.defaultParty$.pipe(first()).subscribe(dp => {
@@ -292,7 +292,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('adds implicit Mythra with Pyra on chapter 4',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           gss.setGameChapter(4);
           service.defaultParty$.pipe(first()).subscribe(dp => {
@@ -325,7 +325,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('adds an error when given multiple welsh catgirls liked by Rex (along with all you guys), in both Driver and Blade form',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           service.defaultParty$.pipe(first()).subscribe(dp => {
             const pmda: PartyDescription = {
@@ -352,7 +352,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('adds an error when the same Blade is engaged multiple times, on different characters',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           service.defaultParty$.pipe(first()).subscribe(dp => {
             const pmda: PartyDescription = {
@@ -381,7 +381,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('adds an error when the same Blade is engaged multiple times, on the same character',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           service.defaultParty$.pipe(first()).subscribe(dp => {
             const pmda: PartyDescription = {
@@ -404,7 +404,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('adds an error when engaging both Pyra and Mythra, after chapter 4',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           service.defaultParty$.pipe(first()).subscribe(dp => {
             const pmda: PartyDescription = {
@@ -427,7 +427,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('adds an error when engaging both Pyra and Mythra, before chapter 4',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           gss.setGameChapter(3);
           service.defaultParty$.pipe(first()).subscribe(dp => {
@@ -451,7 +451,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('adds an error when an unknown Blade is given',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           service.defaultParty$.pipe(first()).subscribe(dp => {
             const pmda: PartyDescription = {
@@ -473,7 +473,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('adds an error when an unknown Driver is given',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           service.defaultParty$.pipe(first()).subscribe(dp => {
             const pmda: PartyDescription = {
@@ -495,7 +495,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('adds an error when too many Drivers are in battle',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           service.defaultParty$.pipe(first()).subscribe(dp => {
             const pmda: PartyDescription = {
@@ -532,7 +532,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('adds an error when engaging too many blades on one character',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           service.defaultParty$.pipe(first()).subscribe(dp => {
             const pmda: PartyDescription = {
@@ -554,7 +554,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('adds an error when party is empty',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           service.defaultParty$.pipe(first()).subscribe(dp => {
             const pmda: PartyDescription = {
@@ -569,7 +569,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('adds a TIME PARADOX error when using Mythra before chapter 4',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           gss.setGameChapter(3);
           service.defaultParty$.pipe(first()).subscribe(dp => {
@@ -592,7 +592,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('adds a TIME PARADOX error when using Blade Nia before chapter 8',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           gss.setGameChapter(3);
           service.defaultParty$.pipe(first()).subscribe(dp => {
@@ -615,7 +615,7 @@ describe('PartyManagerService', () => {
         })));
 
     it('adds a TIME PARADOX error when using Mòrag before chapter 5',
-      async(inject([PartyManagerService, GameSettingsService],
+      waitForAsync(inject([PartyManagerService, GameSettingsService],
         (service: PartyManagerService, gss: GameSettingsService) => {
           gss.setGameChapter(3);
           service.defaultParty$.pipe(first()).subscribe(dp => {
