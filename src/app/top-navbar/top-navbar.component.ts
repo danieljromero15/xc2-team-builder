@@ -25,7 +25,7 @@ export class TopNavbarComponent implements OnInit, OnDestroy {
   }
 
   public ngOnInit() {
-    this.languages = this.translateService.langs;
+    this.languages = [...this.translateService.getLangs()];
     this.translateService.onLangChange
       .pipe(
         takeUntil(this.unsubscribe),

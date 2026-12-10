@@ -21,7 +21,7 @@ export class AppComponent implements OnInit, OnDestroy {
     private gameSettingsService: GameSettingsService,
   ) {
     // Default language
-    translateService.setDefaultLang('en');
+    translateService.setFallbackLang('en');
     translateService.addLangs(['en', 'en-JP']);
     // Current language
     // translateService.use('en');

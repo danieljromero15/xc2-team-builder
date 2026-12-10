@@ -2,10 +2,8 @@ import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from '
 import { LOCALE_ID, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule, Routes } from '@angular/router';
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import {provideTranslateService, TranslatePipe} from '@ngx-translate/core';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { ButtonsModule } from 'ngx-bootstrap/buttons';
 import { TooltipModule } from 'ngx-bootstrap/tooltip';
@@ -24,11 +22,8 @@ import { Xc2ElementIconComponent } from './xc2-element-icon/xc2-element-icon.com
 import { Xc2RoleIconComponent } from './xc2-role-icon/xc2-role-icon.component';
 import { Xc2DriverComboIconComponent } from './xc2-driver-combo-icon/xc2-driver-combo-icon.component';
 import { BladeTooltipContentComponent } from './blade-tooltip-content/blade-tooltip-content.component';
+import {provideTranslateHttpLoader} from '@ngx-translate/http-loader';
 import { VERSION } from '../environments/version';
-
-export function HttpLoaderFactory(http: HttpClient) {
-  return new TranslateHttpLoader(http, './assets/i18n/', '.json?h=' + VERSION.hash);
-}
 
 
 const appRoutes: Routes = [
@@ -43,7 +38,8 @@ const appRoutes: Routes = [
   { path: '**', component: NotFoundPageComponent }
 ];
 
-@NgModule({ declarations: [
+@NgModule({
+  declarations: [
         AppComponent,
         TopNavbarComponent,
         MyPartyPageComponent,
@@ -57,27 +53,33 @@ const appRoutes: Routes = [
         Xc2RoleIconComponent,
         Xc2DriverComboIconComponent,
         BladeTooltipContentComponent,
-    ],
-    bootstrap: [AppComponent], imports: [BrowserModule,
-        BrowserAnimationsModule,
+  ],
+  bootstrap: [
+        AppComponent
+  ],
+  imports: [
+        BrowserModule,
         ReactiveFormsModule,
         FormsModule,
         ButtonsModule,
         CollapseModule,
         BsDropdownModule,
         TooltipModule,
-        TranslateModule.forRoot({
-            loader: {
-                provide: TranslateLoader,
-                useFactory: HttpLoaderFactory,
-                deps: [HttpClient]
-            }
-        }),
+        TranslatePipe,
         RouterModule.forRoot(appRoutes, { useHash: true }
         // { enableTracing: true } // <-- debugging purposes only
         ),
-        DndModule], providers: [
-        { provide: LOCALE_ID, useValue: 'en-US' },
-        provideHttpClient(withXhr(), withInterceptorsFromDi()),
-    ] })
+        DndModule
+  ],
+  providers: [
+    {provide: LOCALE_ID, useValue: 'en-US'},
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
+    provideTranslateService({
+      loader: provideTranslateHttpLoader({
+        prefix: './assets/i18n/',
+        suffix: '.json?h=' + VERSION.hash,
+      }),
+    }),
+  ]
+})
 export class AppModule { }

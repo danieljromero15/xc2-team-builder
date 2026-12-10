@@ -74,7 +74,7 @@ function createOrAddIndexPhrase(index: Record<string, string[]>, b: Blade, phras
 }
 
 function generateBladeSearchIndex(blades: Blade[], tlService: TranslateService): Record<string, string[]> {
-  if (!tlService || !tlService.currentLang) {
+  if (!tlService || !tlService.getCurrentLang()) {
     return {};
   }
   const index: Record<string, string[]> = {};
@@ -157,8 +157,8 @@ export class BladeManagerService {
     // Subscribe to search index updates
     this.searchIndexSubscription = this.subscribeSearchIndex();
     this.groupedBlades$ = this.buildGroupedBladesObservable();
-    this.lang$.next(this.tlService.currentLang);
-    this.tlService.onLangChange.asObservable().subscribe(l => {
+    this.lang$.next(this.tlService.getCurrentLang());
+    this.tlService.onLangChange.subscribe(l => {
       this.lang$.next(l.lang);
     });
   }
