@@ -301,6 +301,54 @@
         "MELEPH": [""],
         "ZEKE": [""]
       }
+    },
+    {
+      "id": "WB_ERUMA",
+      "role": "ATK",
+      "sortIdx": 25,
+      "driverCombos": {
+        "REX": [""],
+        "NIA": ["BREAK"],
+        "TORA": ["N/A"],
+        "MELEPH": [""],
+        "ZEKE": [""]
+      }
+    },
+    {
+      "id": "WB_KAMUYA",
+      "role": "TNK",
+      "sortIdx": 26,
+      "driverCombos": {
+        "REX": ["SMASH"],
+        "NIA": ["SMASH"],
+        "TORA": ["N/A"],
+        "MELEPH": ["SMASH"],
+        "ZEKE": ["SMASH"]
+      }
+    },
+    {
+      "id": "WB_MOMO",
+      "role": "HLR",
+      "sortIdx": 27,
+      "driverCombos": {
+        "REX": [""],
+        "NIA": ["BREAK"],
+        "TORA": ["N/A"],
+        "MELEPH": [""],
+        "ZEKE": [""]
+      }
+    },
+    {
+      "id": "WB_MOMOI",
+      "role": "HLR",
+      "sortIdx": 27,
+      "driverCombos": {
+        "REX": [""],
+        "NIA": ["BREAK"],
+        "TORA": ["N/A"],
+        "MELEPH": [""],
+        "ZEKE": [""]
+      }
     }
   ]
 }

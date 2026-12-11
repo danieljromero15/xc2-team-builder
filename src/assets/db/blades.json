@@ -651,6 +651,94 @@
         "id": "ETHER",
         "value": 20
       }
+    },
+    {
+      "albumNumber": 51,
+      "id": "ERUMA",
+      "weapon": "WB_ERUMA",
+      "type": "QUEST",
+      "gameVersion": "1.5.2",
+      "chapter": 6,
+      "element": "DARK",
+      "requiresExpansionPass": true,
+      "gender": "F",
+      "modifier": {
+        "id": "ETHER",
+        "value": 20
+      }
+    },
+    {
+      "albumNumber": 52,
+      "id": "KAMUYA",
+      "weapon": "WB_KAMUYA",
+      "type": "QUEST",
+      "gameVersion": "1.5.2",
+      "chapter": 2,
+      "element": "LIGHT",
+      "requiresExpansionPass": true,
+      "gender": "M",
+      "modifier": {
+        "id": "AGILITY",
+        "value": 20
+      }
+    },
+    {
+      "albumNumber": 53,
+      "id": "MOMO",
+      "weapon": "WB_MOMO",
+      "type": "QUEST",
+      "gameVersion": "3.0.0",
+      "chapter": 2,
+      "element": "LIGHT",
+      "requiresExpansionPass": false,
+      "gender": "F",
+      "modifier": [
+        {
+          "id": "MAXHP",
+          "value": 5
+        },
+        {
+          "id": "ETHER",
+          "value": 20
+        },
+        {
+          "id": "DEXTERITY",
+          "value": 5
+        },
+        {
+          "id": "AGILITY",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "albumNumber": 54,
+      "id": "MOMOI",
+      "weapon": "WB_MOMO",
+      "type": "QUEST",
+      "gameVersion": "3.0.0",
+      "chapter": 2,
+      "element": "DARK",
+      "requiresExpansionPass": false,
+      "gender": "F",
+      "modifier": [
+        {
+          "id": "MAXHP",
+          "value": 5
+        },
+        {
+          "id": "ETHER",
+          "value": 20
+        },
+        {
+          "id": "DEXTERITY",
+          "value": 5
+        },
+        {
+          "id": "AGILITY",
+          "value": 5
+        }
+      ]
     }
   ]
 }
