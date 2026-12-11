@@ -357,7 +357,7 @@ export class BladeManagerService {
             weaponClass: weapon,
             thumbUrl: `assets/xc2/diamond_portraits/blades/${dbBlade.id}.png`,
             aliases: dbBlade.aliases ? dbBlade.aliases : [],
-            requiresExpansionPass: dbBlade.requiresExpansionPass ? true : false,
+            requiresExpansionPass: !!dbBlade.requiresExpansionPass,
             canChangeBoundDriver: true
           };
 

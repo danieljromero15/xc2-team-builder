@@ -45,9 +45,12 @@
       @if (blade.isFound && !blade.isHidden) {
         <div class="d-flex flex-nowrap flex-row">
           <div class="property-name">{{'blade-props.stat-modifier'|translate}}</div>
-          @if (blade.db.modifier) {
+          @if (blade.db.modifier; as rawMod) {
+            @let mods = isArray(rawMod) ? rawMod : [rawMod];
             <div class="property-value">
-              {{'modifiers.'+blade.db.modifier.id|translate}} +{{blade.db.modifier.value}}%
+              @for (mod of mods; track $index) {
+                <div>{{ 'modifiers.' + mod.id | translate }} +{{ mod.value }}%</div>
+              }
             </div>
           }
           @if (!blade.db.modifier && blade.db.element === 'HANA') {

@@ -74,15 +74,22 @@ function addBladeToParty(ep: EffectiveParty, epm: EffectivePartyMember, blade: B
 
   // Add modifier
   if (blade.db.modifier !== undefined) {
-    let m: DbStatModifier = epm.modifiers.find(mod => mod.id === blade.db.modifier.id);
-    if (m === undefined) {
-      m = {
-        id: blade.db.modifier.id,
-        value: blade.db.modifier.value,
-      };
-      epm.modifiers.push(m);
-    } else {
-      m.value += blade.db.modifier.value;
+    const modifiers = Array.isArray(blade.db.modifier) ? blade.db.modifier : [blade.db.modifier];
+    const currentMods: DbStatModifier[] = [];
+
+    for (const mod of modifiers){
+      let existing = epm.modifiers.find(m => m.id === mod.id);
+      if (existing === undefined) {
+        existing = {
+          id: mod.id,
+          value: mod.value,
+        };
+        epm.modifiers.push(existing);
+      }else{
+        existing.value += mod.value;
+      }
+
+      currentMods.push(existing);
     }
   }
 }

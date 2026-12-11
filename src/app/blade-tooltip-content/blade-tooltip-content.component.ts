@@ -17,4 +17,5 @@ export class BladeTooltipContentComponent implements OnInit {
   ngOnInit() {
   }
 
+  protected readonly isArray = Array.isArray;
 }
