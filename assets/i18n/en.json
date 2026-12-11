@@ -160,7 +160,10 @@
     "WB_SHULK": "Monado",
     "WB_FIORUN": "Knives",
     "WB_SHIN": "Nodachi",
-    "WB_METSU": "Monado"
+    "WB_METSU": "Monado",
+    "WB_ERUMA": "Dual Swords",
+    "WB_KAMUYA": "Uchigatana",
+    "WB_MOMO": "Bunnie"
   },
   "blades": {
     "SEIHAI_HOMURA": "Pyra",
@@ -220,7 +223,11 @@
     "LAURA": "Lora",
     "ADEL": "Addam",
     "MINOCHI": "Minoth",
-    "MALVENI": "Amalthus"
+    "MALVENI": "Amalthus",
+    "ERUMA": "Elma",
+    "KAMUYA": "Corvin",
+    "MOMO": "MOMO",
+    "MOMOI": "MOMO (i)"
   },
   "blade-acquisition": {
     "ZIKARAO": "Awakened with the Beastly Core Crystal, dropped by a chapter 3 story boss.",
@@ -235,7 +242,11 @@
     "TENNIN": "Awakened with the Sealed Core Crystal, from the Altar of Sealing in Theosoir, Tantal.",
     "HANA_JD": "Obtained at the end of the quest \"Powered-Up Poppi\".",
     "SATAHIKO": "Obtained at the Megaflote Base in the Land of Morytha, after the relevant events in the World Tree.",
-    "HIBANA": "Awakened using the Ebullient Core Crystal, from the \"A Firecracker of a Gal\" DLC Key Item."
+    "HIBANA": "Awakened using the Ebullient Core Crystal, from the \"A Firecracker of a Gal\" DLC Key Item.",
+    "ERUMA": "Awakened after the Challenge Battle \"Otherworldly Fighter\", and can be brought to Alrest after finishing the Challenge Battle \"Elma: Redux\"",
+    "KAMUYA": "Awakened with the Divine Core Crystal, which is given to the party by Sorinosori at the Argentum Trade Guild.",
+    "MOMO": "Awakened from the Pretty Core Crystal, which is given to the party by Tora in Tora's house after he joins the party.",
+    "MOMOI": "Awakened from the Pretty Core Crystal, which is given to the party by Tora in Tora's house after he joins the party."
   },
   "classes": {
     "": "No class",

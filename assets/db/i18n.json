@@ -286,6 +286,22 @@
             "EN": "Fiora",
             "EN_JA": "Fiorun"
         },
+        "BLADE:ERUMA": {
+            "EN": "Elma",
+            "EN_JA": "Eruma"
+        },
+        "BLADE:KAMUYA": {
+            "EN": "Corvin",
+            "EN_JA": "Kamuya"
+        },
+        "BLADE:MOMO": {
+            "EN": "MOMO",
+            "EN_JA": "M.O.M.O."
+        },
+        "BLADE:MOMOI": {
+            "EN": "MOMO (i)",
+            "EN_JA": "M.O.M.O. :i"
+        },
         "BLADE:SHIN": {
             "EN": "Jin",
             "EN_JA": "Shin"
