@@ -1,12 +1,13 @@
 <nav class="navbar navbar-expand-lg navbar-light">
-  <a class="navbar-brand" irouterLink="/">{{'app.title'|translate}}</a>
+  <div class="container-fluid">
+  <a class="navbar-brand" routerLink="/">{{'app.title'|translate}}</a>
   <button class="navbar-toggler" type="button" (click)="isCollapsed = !isCollapsed" aria-controls="navbarSupportedContent"
     aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
   </button>
 
   <div class="collapse navbar-collapse" id="navbarSupportedContent" [collapse]="isCollapsed">
-    <ul class="navbar-nav mr-auto">
+    <ul class="navbar-nav me-auto">
       <li class="nav-item" routerLinkActive="active">
         <a class="nav-link" routerLink="/my-game">
           {{'app.my-game'|translate}}
@@ -27,13 +28,14 @@
         </a>
         <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarLangDropdown" id="nav-dropdown-lang" *dropdownMenu>
           @for (language of languages; track language) {
-            <a class="dropdown-item" (click)="selectLanguage(language)">
+            <button type="button" class="dropdown-item" (click)="selectLanguage(language)">
               {{'languages.'+language|translate}}
-            </a>
+            </button>
           }
         </div>
       </li>
     </ul>
+  </div>
   </div>
 
 </nav>
