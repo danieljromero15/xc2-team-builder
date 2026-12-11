@@ -21,6 +21,7 @@ Short version:
 - `ng generate component|directive|pipe|service|class|guard|interface|enum|module <name>` to generate files
 - `ng test` to run in-browser tests using Karma (test runner), Jasmine (testing framework), and the [Angular testing framework](https://angular.io/guide/testing).
 - `ng build` to build the project in `dist/xc2-team-builder`
+- `ng deploy` (assuming angular-cli-ghpages setup correctly) to deploy automatically to GitHub Pages
 
 ## Licensing and © copyright
 
